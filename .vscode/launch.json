@@ -1,0 +1,35 @@
+{
+    "configurations": [
+    {
+        "name": "Debugger",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder}",
+        "windows": {
+            "runtimeExecutable": "npx.cmd"
+        },
+        "runtimeArgs": [
+            "fiori",
+            "run"
+        ],
+        "args": [
+            "--open",
+            "test/flpSandbox.html#zlkbestellapp-display"
+        ],
+        "console": "internalConsole",
+        "internalConsoleOptions": "openOnSessionStart",
+        "outputCapture": "std",
+        "env": {
+            "DEBUG": "--inspect",
+            "FIORI_TOOLS_URL_PARAMAS": "sap-ui-xx-viewCache=false"
+        },
+        "serverReadyAction": {
+            "action": "debugWithChrome",
+            "pattern": "URL: http://localhost:([0-9]+)",
+            "uriFormat": "http://localhost:%s/test/flpSandbox.html#zlkbestellapp-display",                          
+            "webRoot": "${workspaceFolder}/webapp",
+            "killOnServerStop": false
+        }
+    }
+    ]
+}

@@ -1,0 +1,194 @@
+{
+  "_version": "1.22.0",
+  "sap.app": {
+    "id": "zlkbestellapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.5",
+      "toolsId": "dd2856cc-9ebb-4038-876b-10c14df3fc2f"
+    },
+    "dataSources": {
+      "ZLK_BA_ODATA_ANNO_MDL": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZLK_BA_ODATA_ANNO_MDL',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/mainService/ZLK_BA_ODATA_ANNO_MDL.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZLK_BA_ODATA_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZLK_BA_ODATA_ANNO_MDL"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.78.9",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zlkbestellapp.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "zlkbestellapp.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "Homepage",
+          "pattern": "",
+          "target": [
+            "TargetHomepage"
+          ]
+        },
+        {
+          "name": "AddGbest",
+          "pattern": "AddGbest",
+          "target": [
+            "TargetAddGbest"
+          ]
+        },
+        {
+          "name": "AddEbest",
+          "pattern": "Gbest{ID}/AddEbest",
+          "target": [
+            "TargetAddEbest"
+          ]
+        },
+        {
+          "name": "GbestDetail",
+          "pattern": "Gbest{ID}/Detail",
+          "target": [
+            "TargetGbestDetail"
+          ]
+        },
+        {
+          "name": "GbestAdminDetail",
+          "pattern": "Gbest{ID}/AdminDetail",
+          "target": [
+            "TargetGbestAdminDetail"
+          ]
+        },
+        {
+          "name": "EditEbest",
+          "pattern": "EditEbest/{gbest_id}/{ID}",
+          "target": [
+            "TargetEditEbest"
+          ]          
+        }
+      ],
+      "targets": {
+        "TargetHomepage": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Homepage",
+          "viewName": "Homepage"
+        },
+        "TargetAddGbest": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "AddGbest",
+          "viewName": "AddGbest"
+        },
+        "TargetAddEbest": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "AddEbest",
+          "viewName": "AddEbest"
+        },
+        "TargetGbestDetail": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "GbestDetail",
+          "viewName": "GbestDetail"
+        },
+        "TargetGbestAdminDetail": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "GbestAdmin",
+          "viewName": "GbestAdmin"
+        },        
+        "TargetEditEbest": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "EditEbest",
+          "viewName": "EditEbest"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zlkbestellapp.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  }
+}

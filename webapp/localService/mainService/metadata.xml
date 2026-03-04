@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://HANA3.BRAUNSCHWEIG.GOBAS.DE:8200/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://HANA3.BRAUNSCHWEIG.GOBAS.DE:8200/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://HANA3.BRAUNSCHWEIG.GOBAS.DE:8200/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZLK_BA_ODATA_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ZLKV_BA_ADMINType" sap:label="CDS-View zum Admin der Gesamtbestellung" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="id"/>
+                    <PropertyRef Name="gbest_id"/>
+                </Key>
+                <Property Name="id" Type="Edm.String" Nullable="false" MaxLength="32" sap:display-format="UpperCase" sap:label="" sap:quickinfo="Unique Global Identifier"/>
+                <Property Name="gbest_id" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="nachname" Type="Edm.String" MaxLength="25" sap:display-format="UpperCase" sap:label="" sap:quickinfo="Employee's last name"/>
+                <Property Name="vorname" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="" sap:quickinfo="Employee's First Name"/>
+            </EntityType>
+            <EntityType Name="ZLKV_BA_BESTELLERType" sap:label="CDS-View Besteller Einzelbestellung" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="nr"/>
+                    <PropertyRef Name="ebest_id"/>
+                </Key>
+                <Property Name="nr" Type="Edm.String" Nullable="false" MaxLength="32" sap:display-format="UpperCase" sap:label="" sap:quickinfo="Unique Global Identifier"/>
+                <Property Name="ebest_id" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="vorname" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="" sap:quickinfo="Employee's First Name"/>
+                <Property Name="nachname" Type="Edm.String" MaxLength="25" sap:display-format="UpperCase" sap:label="" sap:quickinfo="Employee's last name"/>
+            </EntityType>
+            <EntityType Name="ZLKV_BA_EBESTType" sap:label="CDS-View zur Einzelbestellung" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="id"/>
+                </Key>
+                <Property Name="id" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="id_gesamtbestellung" Type="Edm.Int64"/>
+                <Property Name="bestellung" Type="Edm.String"/>
+                <Property Name="produktkosten" Type="Edm.Decimal" Precision="9" Scale="2"/>
+                <Property Name="besteller" Type="Edm.String" MaxLength="32" sap:display-format="UpperCase"/>
+                <Property Name="besteller_vorname" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="" sap:quickinfo="Employee's First Name"/>
+                <Property Name="besteller_nachname" Type="Edm.String" MaxLength="25" sap:display-format="UpperCase" sap:label="" sap:quickinfo="Employee's last name"/>
+                <NavigationProperty Name="to_besteller" Relationship="ZLK_BA_ODATA_SRV.assoc_44C58E81FE08D79231A6626A28816D89" FromRole="FromRole_assoc_44C58E81FE08D79231A6626A28816D89" ToRole="ToRole_assoc_44C58E81FE08D79231A6626A28816D89"/>
+            </EntityType>
+            <EntityType Name="ZLKV_BA_GBESTType" sap:label="CDS-View zur Gesamtbestellung" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="id"/>
+                </Key>
+                <Property Name="id" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="datum" Type="Edm.DateTime" Precision="0" sap:display-format="Date"/>
+                <Property Name="uhrzeit" Type="Edm.Time" Precision="0"/>
+                <Property Name="admin" Type="Edm.String" MaxLength="32" sap:display-format="UpperCase"/>
+                <Property Name="admin_vorname" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="" sap:quickinfo="Employee's First Name"/>
+                <Property Name="admin_nachname" Type="Edm.String" MaxLength="25" sap:display-format="UpperCase" sap:label="" sap:quickinfo="Employee's last name"/>
+                <Property Name="id_lieferdienst" Type="Edm.Int64"/>
+                <Property Name="ld_name" Type="Edm.String" MaxLength="64" sap:display-format="UpperCase"/>
+                <Property Name="produktkosten" Type="Edm.Decimal" Precision="9" Scale="2"/>
+                <Property Name="gemeinsamer_rabatt" Type="Edm.Decimal" Precision="5" Scale="2"/>
+                <Property Name="mehrkosten" Type="Edm.Decimal" Precision="9" Scale="2"/>
+                <Property Name="anzahl_besteller" Type="Edm.Int32"/>
+                <Property Name="anmerkungen" Type="Edm.String"/>
+                <NavigationProperty Name="to_admin" Relationship="ZLK_BA_ODATA_SRV.assoc_F943C5BC7AB8861BDF105B50D0FE0191" FromRole="FromRole_assoc_F943C5BC7AB8861BDF105B50D0FE0191" ToRole="ToRole_assoc_F943C5BC7AB8861BDF105B50D0FE0191"/>
+                <NavigationProperty Name="to_einzelbestellung" Relationship="ZLK_BA_ODATA_SRV.assoc_CA470964A2FDD8DB6203F28C136B7AD5" FromRole="FromRole_assoc_CA470964A2FDD8DB6203F28C136B7AD5" ToRole="ToRole_assoc_CA470964A2FDD8DB6203F28C136B7AD5"/>
+                <NavigationProperty Name="to_ld" Relationship="ZLK_BA_ODATA_SRV.assoc_2B5A8A8FA92B2E7CCC48D3147A6BDCFE" FromRole="FromRole_assoc_2B5A8A8FA92B2E7CCC48D3147A6BDCFE" ToRole="ToRole_assoc_2B5A8A8FA92B2E7CCC48D3147A6BDCFE"/>
+                <NavigationProperty Name="to_sum" Relationship="ZLK_BA_ODATA_SRV.assoc_707F2AB93B20C2016EA68B177E78A75C" FromRole="FromRole_assoc_707F2AB93B20C2016EA68B177E78A75C" ToRole="ToRole_assoc_707F2AB93B20C2016EA68B177E78A75C"/>
+            </EntityType>
+            <EntityType Name="ZLKV_BA_LDType" sap:label="CDS-View zum Lieferdienst" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="id"/>
+                </Key>
+                <Property Name="id" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="name" Type="Edm.String" MaxLength="64" sap:display-format="UpperCase"/>
+                <Property Name="speisekarte" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="ZLKV_BA_SUM_GBESTType" sap:label="Summiert die Kosten der Einzelbestellungen" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="id_gesamtbestellung"/>
+                </Key>
+                <Property Name="id_gesamtbestellung" Type="Edm.Int64" Nullable="false"/>
+                <Property Name="einzelkosten" Type="Edm.Decimal" Precision="9" Scale="2"/>
+                <Property Name="anzahl_besteller" Type="Edm.Int32"/>
+            </EntityType>
+            <Association Name="assoc_F943C5BC7AB8861BDF105B50D0FE0191" sap:content-version="1">
+                <End Type="ZLK_BA_ODATA_SRV.ZLKV_BA_GBESTType" Multiplicity="1" Role="FromRole_assoc_F943C5BC7AB8861BDF105B50D0FE0191"/>
+                <End Type="ZLK_BA_ODATA_SRV.ZLKV_BA_ADMINType" Multiplicity="0..1" Role="ToRole_assoc_F943C5BC7AB8861BDF105B50D0FE0191"/>
+            </Association>
+            <Association Name="assoc_CA470964A2FDD8DB6203F28C136B7AD5" sap:content-version="1">
+                <End Type="ZLK_BA_ODATA_SRV.ZLKV_BA_GBESTType" Multiplicity="1" Role="FromRole_assoc_CA470964A2FDD8DB6203F28C136B7AD5"/>
+                <End Type="ZLK_BA_ODATA_SRV.ZLKV_BA_EBESTType" Multiplicity="*" Role="ToRole_assoc_CA470964A2FDD8DB6203F28C136B7AD5"/>
+            </Association>
+            <Association Name="assoc_2B5A8A8FA92B2E7CCC48D3147A6BDCFE" sap:content-version="1">
+                <End Type="ZLK_BA_ODATA_SRV.ZLKV_BA_GBESTType" Multiplicity="1" Role="FromRole_assoc_2B5A8A8FA92B2E7CCC48D3147A6BDCFE"/>
+                <End Type="ZLK_BA_ODATA_SRV.ZLKV_BA_LDType" Multiplicity="0..1" Role="ToRole_assoc_2B5A8A8FA92B2E7CCC48D3147A6BDCFE"/>
+            </Association>
+            <Association Name="assoc_707F2AB93B20C2016EA68B177E78A75C" sap:content-version="1">
+                <End Type="ZLK_BA_ODATA_SRV.ZLKV_BA_GBESTType" Multiplicity="1" Role="FromRole_assoc_707F2AB93B20C2016EA68B177E78A75C"/>
+                <End Type="ZLK_BA_ODATA_SRV.ZLKV_BA_SUM_GBESTType" Multiplicity="0..1" Role="ToRole_assoc_707F2AB93B20C2016EA68B177E78A75C"/>
+            </Association>
+            <Association Name="assoc_44C58E81FE08D79231A6626A28816D89" sap:content-version="1">
+                <End Type="ZLK_BA_ODATA_SRV.ZLKV_BA_EBESTType" Multiplicity="1" Role="FromRole_assoc_44C58E81FE08D79231A6626A28816D89"/>
+                <End Type="ZLK_BA_ODATA_SRV.ZLKV_BA_BESTELLERType" Multiplicity="0..1" Role="ToRole_assoc_44C58E81FE08D79231A6626A28816D89"/>
+            </Association>
+            <EntityContainer Name="ZLK_BA_ODATA_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ZLKV_BA_ADMIN" EntityType="ZLK_BA_ODATA_SRV.ZLKV_BA_ADMINType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZLKV_BA_BESTELLER" EntityType="ZLK_BA_ODATA_SRV.ZLKV_BA_BESTELLERType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZLKV_BA_EBEST" EntityType="ZLK_BA_ODATA_SRV.ZLKV_BA_EBESTType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZLKV_BA_GBEST" EntityType="ZLK_BA_ODATA_SRV.ZLKV_BA_GBESTType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZLKV_BA_LD" EntityType="ZLK_BA_ODATA_SRV.ZLKV_BA_LDType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZLKV_BA_SUM_GBEST" EntityType="ZLK_BA_ODATA_SRV.ZLKV_BA_SUM_GBESTType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <AssociationSet Name="assoc_44C58E81FE08D79231A6626A28816D89" Association="ZLK_BA_ODATA_SRV.assoc_44C58E81FE08D79231A6626A28816D89" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZLKV_BA_EBEST" Role="FromRole_assoc_44C58E81FE08D79231A6626A28816D89"/>
+                    <End EntitySet="ZLKV_BA_BESTELLER" Role="ToRole_assoc_44C58E81FE08D79231A6626A28816D89"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_CA470964A2FDD8DB6203F28C136B7AD5" Association="ZLK_BA_ODATA_SRV.assoc_CA470964A2FDD8DB6203F28C136B7AD5" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZLKV_BA_GBEST" Role="FromRole_assoc_CA470964A2FDD8DB6203F28C136B7AD5"/>
+                    <End EntitySet="ZLKV_BA_EBEST" Role="ToRole_assoc_CA470964A2FDD8DB6203F28C136B7AD5"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_F943C5BC7AB8861BDF105B50D0FE0191" Association="ZLK_BA_ODATA_SRV.assoc_F943C5BC7AB8861BDF105B50D0FE0191" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZLKV_BA_GBEST" Role="FromRole_assoc_F943C5BC7AB8861BDF105B50D0FE0191"/>
+                    <End EntitySet="ZLKV_BA_ADMIN" Role="ToRole_assoc_F943C5BC7AB8861BDF105B50D0FE0191"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_707F2AB93B20C2016EA68B177E78A75C" Association="ZLK_BA_ODATA_SRV.assoc_707F2AB93B20C2016EA68B177E78A75C" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZLKV_BA_GBEST" Role="FromRole_assoc_707F2AB93B20C2016EA68B177E78A75C"/>
+                    <End EntitySet="ZLKV_BA_SUM_GBEST" Role="ToRole_assoc_707F2AB93B20C2016EA68B177E78A75C"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_2B5A8A8FA92B2E7CCC48D3147A6BDCFE" Association="ZLK_BA_ODATA_SRV.assoc_2B5A8A8FA92B2E7CCC48D3147A6BDCFE" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZLKV_BA_GBEST" Role="FromRole_assoc_2B5A8A8FA92B2E7CCC48D3147A6BDCFE"/>
+                    <End EntitySet="ZLKV_BA_LD" Role="ToRole_assoc_2B5A8A8FA92B2E7CCC48D3147A6BDCFE"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotations Target="ZLK_BA_ODATA_SRV.ZLK_BA_ODATA_SRV_Entities/ZLKV_BA_EBEST" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="bestellung"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>bestellung</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZLK_BA_ODATA_SRV.ZLK_BA_ODATA_SRV_Entities/ZLKV_BA_GBEST" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="anmerkungen"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>anmerkungen</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZLK_BA_ODATA_SRV.ZLK_BA_ODATA_SRV_Entities/ZLKV_BA_LD" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="speisekarte"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>speisekarte</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="https://HANA3.BRAUNSCHWEIG.GOBAS.DE:8200/sap/opu/odata/sap/ZLK_BA_ODATA_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://HANA3.BRAUNSCHWEIG.GOBAS.DE:8200/sap/opu/odata/sap/ZLK_BA_ODATA_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

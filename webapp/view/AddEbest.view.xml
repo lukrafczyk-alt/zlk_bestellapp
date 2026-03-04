@@ -1,0 +1,119 @@
+<mvc:View controllerName="zlkbestellapp.controller.AddEbest"
+          xmlns:mvc="sap.ui.core.mvc"
+          displayBlock="true"
+          xmlns="sap.m"
+          xmlns:core="sap.ui.core"
+          xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+          xmlns:layout="sap.ui.layout">
+    <Page id="page_AddEbest"
+          title="Einzelbestellung hinzufügen"
+          showNavButton="true"
+          navButtonPress="onNavBack">
+          <layout:Grid id="grid_add_ebest"
+                   defaultSpan="L2 M2 S6"
+                   hSpacing="1"
+                   vSpacing="1">
+
+            <VBox id="vbox_input_bestellung">
+                  <Label id="label_bestellung" text="Bestellung"/>
+                  <Input id="input_bestellung" placeholder="Bestellung"/>
+                  <layoutData>
+                        <layout:GridData id="input_bestellung_grid_data"
+                                         span="XL3 L4 M6 S12"/>
+                  </layoutData>
+            </VBox>
+
+            <VBox id="vbox_input_produktkosten">
+                  <Label id="label_kosten" text="Produktkosten"/>
+                  <HBox id="hbox_kosten_calc"
+                        renderType="Bare">
+                        <Input id="input_produktkosten_add_ebest"
+                               placeholder="Produktkosten"
+                               tooltip="Produktkosten nach Rabatt, keine Mehrkosten"
+                               value="{viewModel>/produktkosten}"
+                               submit="submitKosten" />
+                        <Button id="calc_button"
+                                icon="sap-icon://simulate"
+                                tooltip="Produktkosten berechnen"
+                                press="ButtonCalc"/>
+                  </HBox>
+            </VBox>
+            
+            <HBox id="hbox_button_add_ebest"
+                  justifyContent="Start"
+                  renderType="Bare">
+                  <Button id="button_add_ebest"
+                          type="Success"
+                          icon="sap-icon://cart-approval"
+                          press="onAddEbest"
+                          tooltip="Einzelbestellung hinzufügen"
+                          width="80%"/>
+                  <layoutData>
+                        <layout:GridData id="button_add_ebest_grid_data"
+                                         linebreak="true"
+                                         span="XL2 L2 M3 S12"/>
+                  </layoutData>
+            </HBox>
+
+            <VBox id="vbox_input_calc"
+                  renderType="Bare"
+                  visible="false">
+
+                  <VBox id="vbox_input_gesamtsumme"
+                        class="sapUiTinyMarginTop">
+                        <Label id="label_gesamtsumme" text="Gesamtsumme"/>
+                        <Input id="input_gesamtsumme"
+                               placeholder="Summe"
+                               tooltip="inkl. Mehrkosten und Rabatt"
+                               submit="submitKosten"
+                               value="{viewModel>/gesamtsumme}"/>
+                  </VBox>
+
+                  <VBox id="vbox_input_mehrkosten_add_ebest"
+                        class="sapUiTinyMarginTop">
+                        <Label id="label_mehrkosten_add_ebest" text="Mehrkosten"/>
+                        <HBox id="hbox_mehrkosten_button">
+                              <Input id="input_mehrkosten_add_ebest"
+                                     placeholder="Mehrkosten"
+                                     tooltip="Lieferkosten, Servicegebühr etc."
+                                     submit="submitKosten"
+                                     value="{viewModel>/mehrkosten}"/>
+                              <Button id="calc_mehrkosten_button"
+                                      icon="sap-icon://simulate"
+                                      tooltip="Mehrkosten berechnen"
+                                      press="ButtonCalcMehrkosten"/>
+                        </HBox>
+                        <VBox id="vbox_mehrkosten_pos"
+                              renderType="Bare"
+                              visible="false">
+                              <Label id="label_Lieferkosten"/>
+                              <Input id="input_lieferkosten"
+                                     placeholder="Lieferkosten"
+                                     tooltip="Lieferkosten"
+                                     submit="submitKosten"
+                                     value="{viewModel>/lieferkosten}"/>
+                              <Input id="input_service"
+                                     placeholder="Servicegebühr"
+                                     tooltip="Servicegebühr"
+                                     submit="submitKosten"
+                                     value="{viewModel>/service}"/>
+                              <Input id="input_trinkgeld"
+                                     placeholder="Trinkgeld"
+                                     tooltip="Trinkgeld"
+                                     submit="submitKosten"
+                                     value="{viewModel>/trinkgeld}"/>
+                              <Input id="input_otherMk"
+                                     placeholder="Andere Mehrkosten"
+                                     tooltip="Andere Mehrkosten"
+                                     submit="submitKosten"
+                                     value="{viewModel>/otherMk}"/>
+                        </VBox>
+                  </VBox>
+
+                  <layoutData>
+                        <layout:GridData id="layoutData_calc" indent="XL2 L2 M2 S2"/>
+                  </layoutData>
+            </VBox>
+      </layout:Grid>
+    </Page>
+</mvc:View>

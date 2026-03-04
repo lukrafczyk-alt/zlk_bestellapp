@@ -1,0 +1,14 @@
+.border{
+    border: 1px solid lightgray;
+}
+.redBorder {
+    border: 2px solid #ca2828;
+    border-radius: 0px;
+}
+.greenBorder {
+    border: 2px solid #28a745;
+    border-radius: 0px;
+}
+.borderBottom {
+    border-bottom: 1px solid lightgray;
+}

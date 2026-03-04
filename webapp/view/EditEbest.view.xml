@@ -1,0 +1,157 @@
+<mvc:View controllerName="zlkbestellapp.controller.EditEbest"
+          xmlns:mvc="sap.ui.core.mvc"
+          displayBlock="true"
+          xmlns="sap.m"
+          xmlns:core="sap.ui.core"
+          xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+          xmlns:layout="sap.ui.layout">
+    <Page id="page_EditEbest"
+          title="Einzelbestellung bearbeiten"
+          showNavButton="true"
+          navButtonPress="onNavBack">
+        <layout:Grid id="grid_edit_ebest"
+                   defaultSpan="L2 M2 S6"
+                   hSpacing="1"
+                   vSpacing="1">
+<!-- 
+      <Label id="screensizeXL" text="Screensize: XL">
+            <layoutData>
+                  <layout:GridData id="layoutData_screensizeXL" visibleXL="true" visibleL="false" visibleM="false" visibleS="false"/>
+            </layoutData>
+      </Label>
+      <Label id="screensizeL" text="Screensize: L">
+            <layoutData>
+                  <layout:GridData id="layoutData_screensizeL" visibleXL="false" visibleL="true" visibleM="false" visibleS="false"/>
+            </layoutData>
+      </Label>
+      <Label id="screensizeM" text="Screensize: M">
+            <layoutData>
+                  <layout:GridData id="layoutData_screensizem" visibleXL="false" visibleL="false" visibleM="true" visibleS="false"/>
+            </layoutData>
+      </Label>
+      <Label id="screensizes" text="Screensize: S">
+            <layoutData>
+                  <layout:GridData id="layoutData_screensizes" visibleXL="false" visibleL="false" visibleM="false" visibleS="true"/>
+            </layoutData>
+      </Label> 
+-->
+
+            <VBox id="edit_vbox_input_bestellung">
+                  <Label id="edit_label_bestellung" text="Bestellung"/>
+                  <Input id="edit_input_bestellung" value="{viewModel>/bestellung}"/>
+                  <layoutData>
+                        <layout:GridData id="edit_input_bestellung_grid_data"
+                                         span="XL5 L4 M6 S12"/>
+                  </layoutData>
+            </VBox>
+
+            <VBox id="edit_vbox_input_kosten">
+                  <Label id="edit_label_kosten" text="Produktkosten"/>
+                  <HBox id="hbox_produktkosten">
+                        <Input id="edit_input_produktkosten"
+                              placeholder="Endsumme"
+                              tooltip="Produktkosten nach Rabatt, keine Mehrkosten"
+                              submit="submitKosten"
+                              value="{
+                                    path:'viewModel>/produktkosten',
+                                    formatter:'.formatPrice'
+                              }" />
+                        <Button id="button_calc_produktkosten"
+                                icon="sap-icon://simulate"
+                                tooltip="Produktkosten brechnen"
+                                press="buttonCalc"/>
+                  </HBox>
+            </VBox>
+
+            <VBox id="vbox_input_calc_edit_ebest"
+                  renderType="Bare"
+                  visible="false">
+
+                  <VBox id="vbox_input_gesamtsumme_edit_ebest"
+                        class="sapUiTinyMarginTop">
+                        <Label id="label_gesamtsumme_edit_ebest" text="Gesamtsumme"/>
+                        <Input id="input_gesamtsumme_edit_ebest"
+                               placeholder="Summe"
+                               tooltip="inkl. Mehrkosten und Rabatt"
+                               submit="submitKosten"
+                               value="{viewModel>/gesamtsumme}"/>
+                  </VBox>
+
+                  <VBox id="vbox_input_mehrkosten_edit_ebest"
+                        class="sapUiTinyMarginTop">
+                        <Label id="label_mehrkosten_edit_ebest" text="Davon Mehrkosten"/>
+                        <HBox id="hbox_mehrkosten_button_edit_ebest">
+                              <Input id="input_mehrkosten_edit_ebest"
+                                     placeholder="Mehrkosten"
+                                     tooltip="Lieferkosten, Servicegebühr etc."
+                                     submit="submitKosten"
+                                     value="{viewModel>/mehrkosten}"/>
+                              <Button id="calc_mehrkosten_button_edit_ebest"
+                                      icon="sap-icon://simulate"
+                                      tooltip="Mehrkosten berechnen"
+                                      press="ButtonCalcMehrkosten"/>
+                        </HBox>
+                        <VBox id="vbox_mehrkosten_pos_edit_ebest"
+                              renderType="Bare"
+                              visible="false">
+                              <Label id="label_Lieferkosten_edit_ebest"/>
+                              <Input id="input_lieferkosten_edit_ebest"
+                                     placeholder="Lieferkosten"
+                                     tooltip="Lieferkosten"
+                                     submit="submitKosten"
+                                     value="{viewModel>/lieferkosten}"/>
+                              <Input id="input_service_edit_ebest"
+                                     placeholder="Servicegebühr"
+                                     tooltip="Servicegebühr"
+                                     submit="submitKosten"
+                                     value="{viewModel>/service}"/>
+                              <Input id="input_trinkgeld_edit_ebest"
+                                     placeholder="Trinkgeld"
+                                     tooltip="Trinkgeld"
+                                     submit="submitKosten"
+                                     value="{viewModel>/trinkgeld}"/>
+                              <Input id="input_otherMk_edit_ebest"
+                                     placeholder="Andere Mehrkosten"
+                                     tooltip="Andere Mehrkosten"
+                                     submit="submitKosten"
+                                     value="{viewModel>/otherMk}"/>
+                        </VBox>
+                  </VBox>
+
+                  <layoutData>
+                        <layout:GridData id="layoutData_calc_edit_ebest" linebreak="true" indent="XL4 L4 M4 S4"/>
+                  </layoutData>
+            </VBox>
+            
+            <HBox id="edit_hbox_button_save_ebest"
+                  justifyContent="Start"
+                  renderType="Bare">
+                  <Button id="edit_button_save_ebest"
+                          type="Success"
+                          icon="sap-icon://cart-approval"
+                          press="onSaveChanges"
+                          tooltip="Änderungen speichern"
+                          width="80%"/>
+                  <layoutData>
+                        <layout:GridData id="edit_button_add_ebest_grid_data"
+                                         linebreak="true"
+                                         span="XL2 L2 M3 S12"/>
+                  </layoutData>
+            </HBox>
+
+            <HBox id="edit_hbox_button_delete_ebest"
+                  justifyContent="End">
+                  <Button id="button_delete_ebest"
+                          icon="sap-icon://delete"
+                          type="Negative"
+                          tooltip="Diese Einzelbestellung löschen"
+                          press="onDeleteEbest" >                        
+                  </Button>
+                  <layoutData>
+                        <layout:GridData id="layoutdata_delete_button"
+                                         indent="XL2 L2 M2 S2"/>
+                  </layoutData>
+      </HBox>
+      </layout:Grid>
+    </Page>
+</mvc:View>

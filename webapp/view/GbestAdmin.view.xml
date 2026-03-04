@@ -1,0 +1,271 @@
+<mvc:View controllerName="zlkbestellapp.controller.GbestAdmin"
+          xmlns:mvc="sap.ui.core.mvc"
+          displayBlock="true"
+          xmlns="sap.m"
+          xmlns:core="sap.ui.core"
+          xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+          xmlns:layout="sap.ui.layout">
+    <Page id="page_GbestAdmin"
+            title="Gesamtbestellung - Adminansicht"
+            showNavButton="true"
+            navButtonPress="onNavBack">
+        <layout:Grid id="grid_gbest_admin"
+                defaultSpan="L2 M2 S6"
+                hSpacing="1"
+                vSpacing="1">
+<!-- Zeile 1: Daten -->
+            <VBox id="vbox_input_datum_admin">
+                <Label id="label_datum_admin" text="Datum"/>
+                <!-- <DatePicker id="datepicker"
+                            displayFormat="dd.MM.yyyy"
+                            valueFormat="yyyy-MM-dd"
+                            value="{viewModel>/datum}">
+                </DatePicker> -->   <!-- bei add gbest bekommt createTimestamp: 2021-03-02 und bei gbestAdmin 2021.03.02 -> passt nicht in den formatter -->
+                <Input id="datepicker"
+                       type="Date"
+                       value="{viewModel>/datum}"/>
+            </VBox>
+
+            <VBox id="vbox_input_uhrzeit_admin">
+                <Label id="label_uhrzeit_admin" text="Uhrzeit"/>
+                <!-- <TimePicker id="timepicker"
+                            displayFormat="HH:mm"
+                            valueFormat="HH:mm"
+                            value="{viewModel>/uhrzeit}">
+                </TimePicker> -->
+                <Input id="timepicker"
+                       type="Time"
+                       value="{viewModel>/uhrzeit}"/>
+            </VBox>
+
+            <VBox id="vbox_input_ld_admin">
+                <Label id="label_ld_admin" text="Lieferdienst"/>
+                <HBox id="hbox_ld_admin"
+                      renderType="Bare">
+                    <Input id="input_ld_admin"
+                        placeholder="Lieferdienst"
+                        tooltip="Muss per Auswahl aus Vorschlägen eingegeben werden"
+                        showSuggestion="true"
+                        suggestionItems="{
+                                path:'/ZLKV_BA_LD',
+                                parameters: {$select: 'id,name'}
+                        }"
+                        suggestionItemSelected="onSelectLD" 
+                        value="{ld_name}">
+                        <suggestionItems>
+                            <core:Item id="ld_admin_suggestion_item"
+                                    key="{id}"
+                                    text="{name}" />
+                        </suggestionItems>
+                    </Input>
+                    <Button id="button_new_ld"
+                            icon="sap-icon://create-form"
+                            press="buttonNewLD"/>
+                </HBox>
+            </VBox>
+
+            <VBox id="vbox_input_anmerkungen_admin">
+                <Label id="label_anmerkungen_admin" text="Anmerkungen"/>
+                <Input id="input_anmerkungen_admin" placeholder="Anmerkungen"
+                       value="{anmerkungen}"/>
+            </VBox>
+<!-- Zeile 9 3/4: New LD -->
+        <!-- Anlegen -->
+            <Title id="title_new_ld_admin" text="Neuer Lieferdienst" class="sapUiSmallMarginTop" visible="false">
+                  <layoutData>
+                        <layout:GridData id="layoutData_title_new_ld_admin" linebreak="true"/>
+                  </layoutData>
+            </Title>
+
+            <VBox id="vbox_new_ld_name_admin" renderType="Bare" visible="false">
+                  <Label id="label_new_ld_name_admin" text="Name"/>
+                  <Input id="input_new_ld_name_admin" placeholder="Name"/>                  
+                  <layoutData>
+                        <layout:GridData id="layoutData_vbox_new_ld_name_admin" linebreak="true"/>
+                  </layoutData>
+            </VBox>
+
+            <VBox id="vbox_new_ld_link_admin" renderType="Bare" visible="false">
+                  <Label id="label_new_ld_link_admin" text="Link"/>
+                  <HBox id="hbox_button_add_new_ld_admin" renderType="Bare" justifyContent="SpaceBetween">
+                        <Input id="input_new_ld_link_admin" 
+                                    placeholder="Link" 
+                                    tooltip="Link zur Website mit der Speisekarte" 
+                                    width="60%"/>
+                        <Button id="button_add_new_ld_admin" 
+                                    icon="sap-icon://save" 
+                                    width="30%"
+                                    type="Success"
+                                    tooltip="Neuen Liederdienst speichern"
+                                    press=".buttonAddLD"/>
+                  </HBox>
+                  <layoutData>
+                        <layout:GridData id="layoutData_new_ld_input_link_admin" span="XL6 L6 M6 S6"/>
+                  </layoutData>
+            </VBox>                  
+
+            <Title id="title_all_lds_admin" text="Alle Lieferdienste" class="sapUiSmallMarginTop" visible="false">
+                  <layoutData>
+                        <layout:GridData id="layoutData_title_all_lds_admin" linebreak="true"/>
+                  </layoutData>
+            </Title>
+
+        <!-- Table All LDs -->
+            <Table id="table_ld_admin"
+                   items="{
+                        path: '/ZLKV_BA_LD'
+                   }"
+                   sticky="HeaderToolbar,ColumnHeaders"
+                   noDataText="Keine Lieferdienste"
+                   class="border"
+                   visible="false">
+
+                  <headerToolbar>
+                        <OverflowToolbar id="toolbar_table_ld_admin">
+                              <core:Icon id="icon_table_ld_admin" src="sap-icon://shipping-status" size="125%"/>
+                        </OverflowToolbar>
+                  </headerToolbar>
+
+                  <columns>
+                        <Column id="table_ld_column_name_admin"
+                                    width="30%">
+                              <Text id="table_ld_column_name_title_admin" text="Name"/>
+                        </Column>
+
+                        <Column id="table_ld_column_link_admin">
+                              <Text id="table_ld_column_link_title_admin" text="Link"/>
+                        </Column>
+
+                        <Column id="table_id_column_del_button_admin" width="10%">
+                        </Column>
+                  </columns>
+
+                  <items>
+                        <ColumnListItem id="table_ld_items_admin">
+                              <cells>
+                                    <Text id="ld_item_name_admin" text="{name}"/>
+                                    <Text id="ld_item_link_admin" text="{speisekarte}"/>
+                                    <Button id="ld_item_del_button_admin"
+                                            icon="sap-icon://delete"
+                                            type="Reject"
+                                            press=".buttonDelLD"/>
+                              </cells>
+                        </ColumnListItem>
+                  </items>
+
+                  <layoutData>
+                        <layout:GridData id="layoutData_table_ld_admin" span="XL8 L8 M8 S8" linebreak="true"/>
+                  </layoutData>
+            </Table>
+<!-- Zeile 2: Kosten -->
+            <VBox id="output_produktkosten">
+                <Label id="label_produktkosten" text="Produktkosten"/>
+                <Input id="input_produktkosten" editable="false" 
+                       value="{
+                        path:'viewModel>/produktkosten',
+                        formatter:'.formatPrice'
+                       }"/>
+                <layoutData>
+                    <layout:GridData id="layout_output_produktkosten" linebreak="true"/>
+                </layoutData>
+            </VBox>
+
+            <VBox id="vbox_input_rabatt_admin">
+                <Label id="label_rabatt_admin" text="Rabatt"/>
+                <HBox id="hbox_input_rabatt"
+                      renderType="Bare"
+                      justifyContent="SpaceBetween">
+                    <Input id="input_rabatt_admin" placeholder="Rabatt"
+                           value="{
+                            path:'viewModel>/rabattsumme',
+                            formatter:'.formatPrice'
+                           }"/>
+                    <Button id="button_rabatt_prozent" text="%" press="onPressProzent"/>
+                    <Button id="button_rabatt_euro" text="€" press="onPressEuro"/>
+                </HBox>
+            </VBox>
+
+            <VBox id="vbox_input_mehrkosten">
+                <Label id="label_mehrkosten" text="Mehrkosten"/>
+                <HBox id="hbox_admin_mehrkosten">
+                    <Input id="input_mehrkosten"
+                        placeholder="Mehrkosten"
+                        tooltip="Lieferkosten, Servicegebühr, ..."
+                        submit="submitKosten"
+                        value="{
+                            path:'viewModel>/mehrkosten',
+                            formatter:'.formatPrice'
+                        }"/>
+                    <Button id="admin_calc_mehrkosten_button"
+                                      icon="sap-icon://simulate"
+                                      tooltip="Mehrkosten berechnen"
+                                      press="ButtonCalcMehrkosten"/>
+                        </HBox>
+                        <VBox id="vbox_mehrkosten_pos_admin"
+                              renderType="Bare"
+                              visible="false">
+                            <Label id="label_Lieferkosten_admin"/>
+                            <Input id="input_lieferkosten_admin"
+                                   placeholder="Lieferkosten"
+                                   tooltip="Lieferkosten"
+                                   submit="submitKosten"
+                                   value="{viewModel>/lieferkosten}"/>
+                            <Input id="input_service_admin"
+                                   placeholder="Servicegebühr"
+                                   tooltip="Servicegebühr"
+                                   submit="submitKosten"
+                                   value="{viewModel>/service}"/>
+                            <Input id="input_trinkgeld_admin"
+                                   placeholder="Trinkgeld"
+                                   tooltip="Trinkgeld"
+                                   submit="submitKosten"
+                                   value="{viewModel>/trinkgeld}"/>
+                            <Input id="input_otherMk_admin"
+                                   placeholder="Andere Mehrkosten"
+                                   tooltip="Andere Mehrkosten"
+                                   submit="submitKosten"
+                                   value="{viewModel>/otherMk}"/>
+                        </VBox>
+            </VBox>
+
+            <VBox id="vbox_output_gesamtpreis">
+                <Label id="label_gesamtpreis" text="Gesamtpreis"/>
+                <Input id="input_gesamtpreis" editable="false" 
+                       value="{
+                        path:'viewModel>/gesamtpreis',
+                        formatter:'.formatPrice'
+                       }"/>            
+            </VBox>            
+<!-- Zeile 3 : Buttons, Exit -->
+            <HBox id="hbox_button_save_changes"
+                justifyContent="Start"
+                renderType="Bare">
+                <Button id="button_save_changes"
+                        type="Success"
+                        icon="sap-icon://cart-approval"
+                        press="onSaveChanges"
+                        tooltip="Änderungen speichern"
+                        width="80%"/>
+                <layoutData>
+                        <layout:GridData id="layout_button_save_changes" linebreak="true" span="XL2 L2 M3 S12"/>
+                </layoutData>
+            </HBox>
+
+            <HBox id="hbox_button_delete_gbest"
+                  justifyContent="End"
+                  renderType="Bare">
+                  <Button id="button_delete_gbest"
+                          icon="sap-icon://delete"
+                          type="Negative"
+                          tooltip="Diese Gesamtbestellung löschen"
+                          press="onDeleteGbest"
+                          width="80%">
+                  </Button>
+                  <layoutData>
+                        <layout:GridData id="layoutdata_delete_gbest_button"
+                                         indent="XL4 L4 M4 S4"/>
+                  </layoutData>
+            </HBox>
+        </layout:Grid>
+    </Page>
+</mvc:View>

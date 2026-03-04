@@ -1,0 +1,182 @@
+<mvc:View controllerName="zlkbestellapp.controller.GbestDetail"
+          xmlns:mvc="sap.ui.core.mvc"
+          displayBlock="true"
+          xmlns="sap.m"
+          xmlns:core="sap.ui.core"
+          xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+          xmlns:layout="sap.ui.layout">
+    <Page id="page_GbestDetail"
+          title="Gesamtbestellung - Detailansicht"
+          showNavButton="true"
+          navButtonPress="onNavBack">
+        <IconTabBar id="IconTabBar"
+                    select="onIconTabBarSelect">
+            <items>
+                <IconTabFilter id="tab1"
+                                icon="sap-icon://person-placeholder"
+                                text="Personen"
+                                key="personen">
+
+                                <VBox id="vbox_personen"
+                                      renderType="Bare"
+                                      justifyContent="SpaceBetween">
+                                    <VBox id="vbox_admin">
+                                        <Title id="title_admin" text="Admin" class="sapUiTinyMarginBottom"/>                                
+                                        <Text id="text_admin_name"
+                                              text="{admin_vorname} {admin_nachname}">
+                                        </Text>
+                                    </VBox>
+
+                                    <VBox id="vbox_besteller"
+                                          class="sapUiSmallMarginTop">
+                                        <Title id="title_besteller" text="{anzahl_besteller} Besteller" class="sapUiTinyMarginBottom sapUiSmallMarginTop"/>
+                                        <VBox id="vbox_xyz"
+                                            renderType="Bare"
+                                            items="{
+                                                path:'to_einzelbestellung'
+                                            }">
+                                            <Text id="besteller_text" text="{to_besteller/vorname} {to_besteller/nachname}"/>
+                                            
+                                        </VBox>
+                                    </VBox>
+                                </VBox>             
+                </IconTabFilter>
+
+                <IconTabFilter id="tab2"
+                                icon="sap-icon://cart"
+                                text="Bestellungen"
+                                key="bestellungen">
+                    <Table  id="gbest_detail_ebest"
+                                    width="80%"
+                                    class="border"
+                                    noDataText="Keine Einzelbestellungen"
+                                    items="{
+                                        path:'to_einzelbestellung',
+                                        parameters:{expand: 'to_rechnung'}
+                                    }">
+
+                                <headerToolbar>
+                                    <OverflowToolbar id ="gbest_detail_ebest_overflowToolbar">
+                                        <core:Icon  id   ="gbest_detail_ebest_icon"
+                                                    src  ="sap-icon://person-placeholder"
+                                                    size ="125%" />
+                                        <Title  id   ="gbest_detail_ebest_title" 
+                                                text ="Einzelbestellungen"/>
+                                        <ToolbarSpacer id="gbest_detail_ebest_toolbar_spacer"/>
+                                        <Button id="gbest_detail_add_ebest_button"
+                                                icon="sap-icon://add-employee"
+                                                type="Accept"
+                                                press="onButtonAddEbest"
+                                                tooltip="Einzelbestellung hinzufügen"/>
+                                    </OverflowToolbar>
+                                </headerToolbar>
+
+                                <columns>                            
+                                    <Column id="gbest_detail_ebest_colBesteller"
+                                            width="25%">
+                                        <Text   id="gbest_detail_ebest_colBesteller_text"
+                                                text ="Besteller"/>
+                                    </Column>
+                                    <Column id="gbest_detail_ebest_colBestellung">
+                                        <Text   id="gbest_detail_ebest_colBestellung_text"
+                                                text ="Bestellung"/>
+                                    </Column>
+                                    <Column id="gbest_detail_ebest_colPreis"
+                                            width="10%">
+                                        <Text   id="gbest_detail_ebest_colPreis_text"
+                                                text ="Preis"/>
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem id="gbest_detail_ebest_item">
+                                        <cells>
+                                            <Text   id="gbest_detail_ebest_item_Besteller"
+                                                    text="{besteller_vorname} {besteller_nachname}"/>
+                                            <Text   id="gbest_detail_ebest_item_Bestellung"
+                                                    text="{bestellung}"/>                                            
+                                            <Text   id="gbest_detail_ebest_item_Preis"
+                                                    text="{path:'to_rechnung/zu_zahlen', formatter:'.formatPrice'}"/>                                            
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                                
+                            </Table>
+                    
+                </IconTabFilter>
+
+                <IconTabFilter id="tab3"
+                               icon="sap-icon://car-rental"
+                               text="Lieferdienst"
+                               key="lieferdienst">
+                    <HBox id="gbest_detail_lieferdienst"
+                          renderType="Bare"
+                          alignItems="Center">
+                        <Text id="text3" text="{ld_name}"/>
+                        <Button id="gbest_detail_button_lieferdienst"
+                                        icon="sap-icon://copy"
+                                        type="Transparent"
+                                        press="onCopyLieferdienst"
+                                        tooltip="Link kopieren"/>
+                    </HBox>
+                </IconTabFilter>
+
+                <IconTabFilter id="tab4"
+                               icon="sap-icon://sales-order-item"
+                               text="Rechnung"
+                               key="rechnung">
+                    <VBox id="vbox1_rechnung"
+                          renderType="Bare"
+                          alignItems="Start"
+                          justifyContent="SpaceBetween"
+                          width="25%">
+                        <HBox id="hbox_preise_ebest"
+                              renderType="Bare"
+                              justifyContent="SpaceBetween"
+                              width="100%"
+                              class="borderBottom">
+                            <Label id="label_rechnung_preis" text="Preise Einzelbestellungen:"/>
+                            <VBox id="vbox2_rechnung"
+                                  renderType="Bare"
+                                  justifyContent="SpaceBetween"
+                                  alignItems="End"
+                                  items="{ path: 'to_rechnung'}">
+                                <Text id="text_rechnung_einzelpreis" text="{path:'zu_zahlen', formatter:'.formatPrice'}"/>
+                            </VBox>
+                        </HBox>
+                        <HBox id="asfg"
+                              renderType="Bare"
+                              width="100%"
+                              justifyContent="SpaceBetween">
+                            <Label id="label_rechnung_zwsumme" text="Zwischensumme:"/>
+                            <Text id="text_rechnung_summe" text="{path:'produktkosten', formatter:'.formatPrice'}"/>
+                        </HBox>
+                        <HBox id="hbox_rabatt"
+                              renderType="Bare"
+                              width="100%"
+                              justifyContent="SpaceBetween">
+                            <Label id="label_rechnung_rabatt" text="Rabatt:"/>
+                            <Text id="text_rechnung_rabatt" text="{path:'gemeinsamer_rabatt', formatter:'.formatPrice'}"/>
+                        </HBox>
+                        <HBox id="hbox_mehrkosten"
+                              renderType="Bare"
+                              width="100%"
+                              justifyContent="SpaceBetween"
+                              class="borderBottom">
+                            <Label id="label_rechnung_mehrkosten" text="Mehrkosten:"/>
+                            <Text id="text_rechnung_mehrkosten" text="{path:'mehrkosten', formatter:'.formatPrice'}"/>
+                        </HBox>
+                        <HBox id="dsrj"
+                              renderType="Bare"
+                              width="100%"
+                              justifyContent="SpaceBetween">
+                            <Label id="label_rechnung_endsumme" text="Endsumme:"/>
+                            <Text id="text_rechnung_endsumme" text="{path:'gesamtpreis', formatter:'.formatPrice'}"/>
+                        </HBox>
+                    </VBox>
+                </IconTabFilter>
+
+            </items>
+        </IconTabBar>
+    </Page>
+</mvc:View>

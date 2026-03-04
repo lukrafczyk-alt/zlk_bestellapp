@@ -1,0 +1,202 @@
+<mvc:View controllerName="zlkbestellapp.controller.Homepage"
+          xmlns:mvc="sap.ui.core.mvc"
+          displayBlock="true"
+          xmlns="sap.m"
+          xmlns:core="sap.ui.core"
+          xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+    <ScrollContainer id="scroll_gbest"
+                     vertical="true"
+                     height="100%">
+        <Table  id="gbest"
+                items="{
+                    path: '/ZLKV_BA_GBEST',
+                    parameters: {expand: 'to_einzelbestellung'}
+                }"
+                sticky="HeaderToolbar,ColumnHeaders"
+                noDataText="Keine Gesamtbestellungen">
+
+            <headerToolbar>
+                <OverflowToolbar id ="gbest_overflowToolbar">
+                    <core:Icon  id="gbest_icon"
+                                src="sap-icon://cart"
+                                size="125%"/>
+                    <Title  id="gbest_title" 
+                            text="{i18n>gesamtbestellungen}"/>
+                    <ToolbarSpacer id="gbest_toolbar_spacer1" width="5%"/>
+                    <Text id="currentUserText" text="Aktueller Testuser: {viewModel>/currentUser}"/>
+                    <ToolbarSpacer id="gbest_toolbar_spacer2"/>
+                    <Button id="add_gbest_button"
+                            type="Emphasized"
+                            icon="sap-icon://cart-4"
+                            width="10%"
+                            tooltip="Gesamtbestellung hinzufügen"
+                            press="onButtonAddGbest"/>
+                </OverflowToolbar>
+            </headerToolbar>
+
+            <columns>
+                <Column id="gbest_Datum"
+                        width="10%">
+                    <Text   id="gbest_colDatum_text"
+                            text="Datum"/>                    
+                </Column>
+                <Column id="gbest_Uhrzeit"
+                        width="8%">
+                    <Text   id="gbest_colUhrzeit_text"
+                            text="Uhrzeit"/>                    
+                </Column>
+                <Column id="gbest_Admin"
+                        width="15%">
+                    <Text id="gbest_colAdmin_text"
+                          text="Admin"/>                    
+                </Column>
+                <Column id="gbest_Lieferdienst"
+                        width="20%">
+                    <Text id="gbest_colLieferdienst_text"
+                        text="Lieferdienst"/>
+                </Column>
+                <Column id="gbest_Kosten"
+                        width="8%">
+                    <Text id="gbest_colKosten_text"
+                        text="Kosten"/>
+                </Column>
+                <Column id="gbest_Anmerkungen">
+                    <Text   id="gbest_colAnmerkungen_text"
+                            text="Anmerkungen"/>                      
+                </Column>
+                <Column id="gbest_ebest"                    
+                        minScreenWidth="10000px"
+                        demandPopin="true"
+                        visible="true">            
+                </Column>
+            </columns>
+
+            <items>
+                <ColumnListItem id="gbest_item"
+                                type="Navigation"
+                                press="onPressGbest">                    
+                    <cells>
+                        <Text id="gbest_item_Datum"
+                              text="{
+                                path: 'datumuhrzeit',                                
+                                formatOptions: {pattern: 'dd.MM.yyyy'},
+                                type: 'sap.ui.model.odata.type.DateTime'
+                              }"/>
+                        <Text id="gbest_item_Uhrzeit"
+                              text="{
+                                path: 'datumuhrzeit',
+                                type: 'sap.ui.model.odata.type.DateTime',
+                                formatOptions: {pattern: 'HH:mm'}}"/>
+                        <Text id="gbest_item_Admin" text="{admin_vorname} {admin_nachname}"/>
+                        <HBox id="hbox_lieferdienst"
+                              renderType="Bare"
+                              alignItems="Center">
+                            <Text id="gbest_item_Lieferdienst" text="{ld_name}"/>
+                            <Button id="button_lieferdienst"
+                                    icon="sap-icon://copy"
+                                    type="Transparent"
+                                    press="onCopyLieferdienst"
+                                    tooltip="Link kopieren"/>
+                        </HBox>
+                        <Text id="gbest_item_Kosten"
+                            text="{path:'gesamtpreis', formatter:'.formatPrice'}"/>
+                        <Text id="gbest_item_Anmerkungen" text="{anmerkungen}"/>                        
+                        <HBox id="hbox_gbest"
+                              renderType="Bare"
+                              justifyContent="SpaceBetween"
+                              visible="false">
+                            <customData>
+                                <core:CustomData key="role" value="expandBox" />
+                            </customData>
+                            <Table  id="ebest"
+                                    items="{
+                                        path: 'to_einzelbestellung',
+                                        parameters: {expand: 'to_rechnung,to_gbest'},
+                                        templateShareable: false
+                                    }"
+                                    width="80%"
+                                    class="border"
+                                    noDataText="Keine Einzelbestellungen">
+
+                                <headerToolbar>
+                                    <OverflowToolbar id ="ebest_overflowToolbar">
+                                        <core:Icon  id   ="ebest_icon"
+                                                    src  ="sap-icon://person-placeholder"
+                                                    size ="125%" />
+                                        <Title  id   ="ebest_title" 
+                                                text ="Einzelbestellungen"/>
+                                        <ToolbarSpacer id="ebest_toolbar_spacer"/>
+                                        <Button id="add_ebest_button"
+                                                icon="sap-icon://add-employee"
+                                                type="Success"
+                                                press="onButtonAddEbest"
+                                                tooltip="Einzelbestellung hinzufügen"
+                                                width="7%"/>
+                                    </OverflowToolbar>
+                                </headerToolbar>
+
+                                <columns>                            
+                                    <Column id="ebest_colBesteller"
+                                            width="25%">
+                                        <Text   id="ebest_colBesteller_text"
+                                                text ="Besteller"/>
+                                    </Column>
+                                    <Column id="ebest_colBestellung">
+                                        <Text   id="ebest_colBestellung_text"
+                                                text ="Bestellung"/>
+                                    </Column>
+                                    <Column id="ebest_colPreis"
+                                            width="10%">
+                                        <Text   id="ebest_colPreis_text"
+                                                text ="Preis"/>
+                                    </Column>
+                                    <Column id="ebest_edit_button"
+                                            hAlign="End"
+                                            width="1%"/>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem id="ebest_item">
+                                        <cells>
+                                            <Text   id="tebest_item_Besteller"
+                                                    text="{besteller_vorname} {besteller_nachname}"/>
+                                            <Text   id="tebest_item_Bestellung"
+                                                    text="{bestellung}"/>                                            
+                                            <Text   id="tebest_item_Preis"
+                                                    text="{path:'to_rechnung/zu_zahlen', formatter:'.formatPrice'}"/>
+                                            <Button id="edit_ebest"
+                                                    icon="sap-icon://user-edit"
+                                                    type="Attention"
+                                                    press="onButtonEditEbest"
+                                                    tooltip="Einzelbestellung bearbeiten"
+                                                    enabled="{
+                                                        parts:[
+                                                            {path:'to_gbest/admin'},
+                                                            {path:'besteller'}
+                                                        ],
+                                                        formatter:'.enableForBesteller'
+                                                    }"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+
+                            <VBox id="vbox_buttons">
+                                <Button id="button_gbest_detailview"
+                                    icon="sap-icon://detail-view"
+                                    press="onPressGbestDetail"
+                                    tooltip="Detailansicht"/>
+                                <Button id="button_gbest_admindetail"
+                                    icon="sap-icon://request"
+                                    type="Attention"
+                                    press="onPressGbestAdminDetail"
+                                    tooltip="Gesamtbestellung bearbeiten"
+                                    enabled="{path:'admin', formatter:'.enableForAdmin'}"/>                                
+                            </VBox>
+                        </HBox>
+                    </cells>
+                </ColumnListItem>                
+            </items>
+        </Table>
+    </ScrollContainer>
+</mvc:View>

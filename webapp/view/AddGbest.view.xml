@@ -1,0 +1,178 @@
+<mvc:View controllerName="zlkbestellapp.controller.AddGbest"
+          xmlns:mvc="sap.ui.core.mvc"
+          displayBlock="true"
+          xmlns="sap.m"
+          xmlns:core="sap.ui.core"
+          xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+          xmlns:layout="sap.ui.layout">
+    <Page id="page_AddGbest"
+          title="Gesamtbestellung hinzufügen"
+          showNavButton="true"
+          navButtonPress="onNavBack">
+      <layout:Grid id="grid_add_gbest"
+                   defaultSpan="XL2 L2 M2 S2"
+                   hSpacing="1"
+                   vSpacing="1">
+
+<!-- Input Add Gbest -->
+            <VBox id="vbox_input_datum">
+                  <Label id="label_datum" text="Datum"/>
+                  <Input id="input_datum" placeholder="Datum" type="Date"/>
+            </VBox>
+
+            <VBox id="vbox_input_uhrzeit">
+                  <Label id="label_uhrzeit" text="Uhrzeit"/>
+                  <Input id="input_uhrzeit" placeholder="Uhrzeit" type="Time"/>
+            </VBox> 
+
+            <VBox id="vbox_input_ld">
+                  <Label id="label_ld" text="Lieferdienst"/>
+                  <HBox id="hbox_add_ld" renderType="Bare">
+                        <Input id="input_ld"
+                              placeholder="Lieferdienst"
+                              tooltip="Muss per Auswahl aus Vorschlägen eingegeben werden"
+                              showSuggestion="true"
+                              suggestionItems="{
+                                    path:'/ZLKV_BA_LD',
+                                    parameters: {$select: 'id,name'}
+                              }"
+                              suggestionItemSelected="onSelectLD" >
+                              <suggestionItems>
+                                    <core:Item id="ld_suggestion_item"
+                                          key="{id}"
+                                          text="{name}" />
+                              </suggestionItems>
+                        </Input>
+                        <Button id="button_add_ld"
+                                icon="sap-icon://create-form"
+                                type="Attention"
+                                press="buttonNewLD"/>
+                  </HBox>
+                  <layoutData>
+                        <layout:GridData id="layoutData_add_gbest_ld" span="XL4 L5 M6 S7"/>
+                  </layoutData>
+            </VBox>
+
+            <VBox id="vbox_input_anmerkungen">
+                  <Label id="label_anmerkungen" text="Anmerkungen"/>
+                  <Input id="input_anmerkungen" placeholder="Anmerkungen"/>
+                  <layoutData>
+                        <layout:GridData id="layoutData_add_gbest_anmerkungen" span="XL4 L5 M6 S7"/>
+                  </layoutData>
+            </VBox>
+
+            <HBox id="hbox_button_add_gbest"
+                  justifyContent="Center"
+                  renderType="Bare">
+                  <Button id="button_add_gbest"
+                          type="Success"
+                          icon="sap-icon://cart-approval"
+                          press="onAddGbest"
+                          tooltip="Gesamtbestellung hinzufügen"
+                          width="80%"/>
+                  <layoutData>
+                        <layout:GridData id="button_add_gbest_grid_data"
+                                         linebreak="true"
+                                         span="XL2 L2 M3 S12"/>
+                  </layoutData>
+            </HBox>
+
+<!-- Input Add LD -->
+            <Title id="title_new_ld" text="Neuer Lieferdienst" class="sapUiSmallMarginTop" visible="false">
+                  <layoutData>
+                        <layout:GridData id="layoutData_title_new_ld" linebreak="true" indent="XL1 L1 M1 S1"/>
+                  </layoutData>
+            </Title>
+
+            <VBox id="vbox_new_ld_name" renderType="Bare" visible="false">
+                  <Label id="label_new_ld_name" text="Name"/>
+                  <Input id="input_new_ld_name" placeholder="Name"/>                  
+                  <layoutData>
+                        <layout:GridData id="layoutData_vbox_new_ld_name"
+                                         linebreak="true"
+                                         span="XL3 L5 M6 S12"
+                                         indent="XL1 L1 M1 S1"/>
+                  </layoutData>
+            </VBox>
+
+            <VBox id="vbox_new_ld_link" renderType="Bare" visible="false">
+                  <Label id="label_new_ld_link" text="Link"/>
+                  <HBox id="hbox_button_add_new_ld" renderType="Bare" justifyContent="SpaceBetween">
+                        <Input id="input_new_ld_link" 
+                                    placeholder="Link" 
+                                    tooltip="Link zur Website mit der Speisekarte" 
+                                    width="70%"/>
+                        <Button id="button_add_new_ld" 
+                                    icon="sap-icon://save" 
+                                    width="20%"
+                                    type="Success"
+                                    tooltip="Neuen Liederdienst speichern"
+                                    press=".buttonAddLD"/>
+                  </HBox>
+                  <layoutData>
+                        <layout:GridData id="layoutData_new_ld_input_link"
+                                         span="XL7 L8 M8 S8"/>
+                  </layoutData>
+            </VBox>                  
+<!-- Table All LDs -->
+            <Title id="title_all_lds" text="Alle Lieferdienste" class="sapUiSmallMarginTop" visible="false">
+                  <layoutData>
+                        <layout:GridData id="layoutData_title_all_lds" 
+                                         linebreak="true"
+                                         indent="XL1 L1 M1 S1"/>
+                  </layoutData>
+            </Title>
+
+            <Table id="table_ld"
+                   items="{
+                        path: '/ZLKV_BA_LD'
+                   }"
+                   sticky="HeaderToolbar,ColumnHeaders"
+                   noDataText="Keine Lieferdienste"
+                   class="border"
+                   visible="false">
+
+                  <headerToolbar>
+                        <OverflowToolbar id="toolbar_table_ld">
+                              <core:Icon id="icon_table_ld" src="sap-icon://shipping-status" size="125%"/>
+                        </OverflowToolbar>
+                  </headerToolbar>
+
+                  <columns>
+                        <Column id="table_ld_column_name"
+                                    width="30%">
+                              <Text id="table_ld_column_name_title" text="Name"/>
+                        </Column>
+
+                        <Column id="table_ld_column_link">
+                              <Text id="table_ld_column_link_title" text="Link"/>
+                        </Column>
+
+                        <Column id="table_id_column_del_button" width="10%" hAlign="End">
+                        </Column>
+                  </columns>
+
+                  <items>
+                        <ColumnListItem id="table_ld_items">
+                              <cells>
+                                    <Text id="ld_item_name" text="{name}"/>
+                                    <Text id="ld_item_link" text="{speisekarte}"/>
+                                    <Button id="ld_item_del_button"
+                                            icon="sap-icon://delete"
+                                            type="Reject"
+                                            press=".buttonDelLD"/>
+                              </cells>
+                        </ColumnListItem>
+                  </items>
+
+                  <layoutData>
+                        <layout:GridData id="layoutData_table_ld"
+                                         span="XL10 L10 M10 S10"
+                                         linebreak="true"
+                                         indent="XL1 L1 M1 S1"/>
+                  </layoutData>
+            </Table>
+
+      </layout:Grid>
+    </Page>
+</mvc:View>
